@@ -2,7 +2,7 @@
 
 Jogo de Texas Hold'em No-Limit para treinar contra bots de várias dificuldades, em várias mesas ao mesmo tempo. O repositório também reúne o treino da IA que joga nos níveis mais altos.
 
-> **Status:** planejamento. Ainda não há código; o andamento está nas [issues](../../issues) e nos [milestones](../../milestones).
+> **Status:** o motor do jogo (M1) está pronto; a mesa jogável vem depois. O andamento está nas [issues](../../issues) e nos [milestones](../../milestones).
 
 Somente fichas fictícias. Não há dinheiro real nem integração com salas de poker.
 
@@ -51,6 +51,22 @@ O motor de regras é único: o que o jogador enfrenta na mesa é o mesmo que a I
 | M4 · Arena e avaliação | Medir a força dos bots |
 | M5 · IA com MCCFR | Bot difícil |
 | M6 · IA com Deep CFR | Bot expert |
+
+## Desenvolvimento
+
+```bash
+pip install -e ".[dev]"
+pytest
+ruff check .
+```
+
+### Escolhas de regra
+
+- Com o big blind all-in por menos que o blind, pagar ainda custa o big blind cheio.
+- Um all-in menor que um aumento completo não reabre a ação para quem já agiu.
+- Cada pote lateral é dividido separadamente; fichas ímpares saem uma a uma, a partir da esquerda do botão.
+
+Nesses pontos o PokerKit se comporta de outra forma, e o teste de comparação trata essas diferenças.
 
 ## Referências
 
