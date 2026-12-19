@@ -2,7 +2,7 @@
 
 Jogo de Texas Hold'em No-Limit para treinar contra bots de várias dificuldades, em várias mesas ao mesmo tempo. O repositório também reúne o treino da IA que joga nos níveis mais altos.
 
-> **Status:** o motor do jogo (M1) está pronto; a mesa jogável vem depois. O andamento está nas [issues](../../issues) e nos [milestones](../../milestones).
+> **Status:** já dá para jogar em uma mesa no navegador contra bots fácil e médio (M1 e M2); várias mesas vêm a seguir. O andamento está nas [issues](../../issues) e nos [milestones](../../milestones).
 
 Somente fichas fictícias. Não há dinheiro real nem integração com salas de poker.
 
@@ -51,6 +51,23 @@ O motor de regras é único: o que o jogador enfrenta na mesa é o mesmo que a I
 | M4 · Arena e avaliação | Medir a força dos bots |
 | M5 · IA com MCCFR | Bot difícil |
 | M6 · IA com Deep CFR | Bot expert |
+
+## Como jogar
+
+Precisa de Python 3.11+ e Node 24. Na pasta do projeto:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # no Linux e macOS: source .venv/bin/activate
+pip install -e .
+npm --prefix web install
+npm --prefix web run build
+python -m server
+```
+
+Abra http://localhost:8000.
+
+Para medir os bots um contra o outro: `python -m eval.arena`. Em uma execução com 2.000 mãos heads-up, o médio ganhou do fácil por 282 ± 107 bb/100.
 
 ## Desenvolvimento
 
