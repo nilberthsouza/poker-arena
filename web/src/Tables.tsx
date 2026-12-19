@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { setSoundEnabled, soundEnabled } from "./sound";
 import TablePane from "./TablePane";
 import type { TableConfig } from "./types";
 import { useKeys } from "./useKeys";
@@ -15,6 +16,7 @@ export default function Tables({ visible }: { visible: boolean }) {
   const [focus, setFocus] = useState<number | null>(null);
   const [follow, setFollow] = useState(true);
   const [autoDeal, setAutoDeal] = useState(true);
+  const [sound, setSound] = useState(soundEnabled);
   const [waiting, setWaiting] = useState<Record<number, number>>({});
   const nextId = useRef(1);
   const session = useRef(newSession());
@@ -89,6 +91,17 @@ export default function Tables({ visible }: { visible: boolean }) {
             <label className="check">
               <input type="checkbox" checked={autoDeal} onChange={(e) => setAutoDeal(e.target.checked)} />
               Próxima mão automática
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={sound}
+                onChange={(e) => {
+                  setSoundEnabled(e.target.checked);
+                  setSound(e.target.checked);
+                }}
+              />
+              Som
             </label>
             {!single && (
               <label className="check">
