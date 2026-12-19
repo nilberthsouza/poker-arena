@@ -1,9 +1,11 @@
 """Uma mesa: o jogador no assento 0 contra bots. Sem rede, para ser testável."""
 
 import random
+from collections.abc import Callable
 
 from bots import LEVELS, create_bot, observe, safe_decide
-from engine import Action, ActionType, Hand, card_str
+from bots.base import fallback
+from engine import Action, ActionType, Hand, Street, card_str
 
 HUMAN = 0
 STACK = 10_000
@@ -14,7 +16,13 @@ HISTORY_LIMIT = 20
 
 
 class TableSession:
-    def __init__(self, players: int, level: str, rng: random.Random | None = None):
+    def __init__(
+        self,
+        players: int,
+        level: str,
+        rng: random.Random | None = None,
+        on_hand: Callable[[dict], None] | None = None,
+    ):
         if players not in TABLE_SIZES:
             raise ValueError("a mesa deve ter 2 ou 6 jogadores")
         if level not in LEVELS:
@@ -29,6 +37,7 @@ class TableSession:
         self.number = 0
         self.hand: Hand | None = None
         self.history: list[dict] = []
+        self.on_hand = on_hand
 
     @property
     def waiting_bot(self) -> bool:
@@ -48,6 +57,27 @@ class TableSession:
         self.hand = Hand(self.stacks, self.button, SMALL_BLIND, BIG_BLIND, deck=deck)
         self._sync()
 
+    @property
+    def decision(self) -> tuple[int, int] | None:
+        """Identifica a decisão pendente do jogador, para o relógio."""
+        if not self.hand or self.hand.is_over or self.hand.actor != HUMAN:
+            return None
+        return self.number, len(self._actions)
+
+    def timeout(self) -> None:
+        """Tempo esgotado: check se possível, senão fold."""
+        if self.decision is None:
+            raise ValueError("não é a sua vez")
+        self._apply(fallback(self.hand.legal_actions()))
+
+    def finish_hand(self) -> None:
+        """Termina a mão em andamento quando o jogador sai, para ela ser registrada."""
+        while self.hand and not self.hand.is_over:
+            if self.waiting_bot:
+                self.bot_step()
+            else:
+                self.timeout()
+
     def act(self, action: Action) -> None:
         if not self.hand or self.hand.is_over or self.hand.actor != HUMAN:
             raise ValueError("não é a sua vez")
@@ -63,6 +93,9 @@ class TableSession:
         hand = self.hand
         seat, street = hand.actor, hand.street
         before, bet = hand.committed[seat], hand.street_bets[seat]
+        to_beat = max(hand.street_bets)
+        if street is Street.PREFLOP:
+            to_beat = max(to_beat, BIG_BLIND)
         hand.apply(action)
         paid = hand.committed[seat] - before
         self._actions.append(
@@ -71,6 +104,8 @@ class TableSession:
                 "name": self.names[seat],
                 "street": street.name.lower(),
                 "type": action.type.value,
+                # O que a ação significou: um all-in pode ser call, bet ou raise.
+                "kind": _kind(action.type, bet + paid, to_beat, paid),
                 "amount": bet + paid if paid else 0,
             }
         )
@@ -101,6 +136,28 @@ class TableSession:
             },
         )
         del self.history[HISTORY_LIMIT:]
+        if self.on_hand:
+            self.on_hand(self._record(winners))
+
+    def _record(self, winners: set[int]) -> dict:
+        """Tudo que as estatísticas precisam sobre a mão terminada."""
+        hand = self.hand
+        live = [i for i in range(self.players) if not hand.folded[i]]
+        return {
+            "players": self.players,
+            "level": self.level,
+            "number": self.number,
+            "button": hand.button,
+            "big_blind": BIG_BLIND,
+            "hole": [card_str(c) for c in hand.holes[HUMAN]],
+            "board": [card_str(c) for c in hand.board],
+            "actions": [
+                {k: a[k] for k in ("seat", "street", "kind", "amount")} for a in self._actions
+            ],
+            "net": self.stacks[HUMAN] - self._start[HUMAN],
+            "showdown": len(live) > 1 and HUMAN in live,
+            "won": HUMAN in winners,
+        }
 
     def state(self) -> dict:
         """Estado visto pelo jogador humano."""
@@ -149,6 +206,14 @@ class TableSession:
             "results": self.history[0]["results"] if over else None,
             "history": self.history,
         }
+
+
+def _kind(action: ActionType, total: int, to_beat: int, paid: int) -> str:
+    if action in (ActionType.FOLD, ActionType.CHECK):
+        return action.value
+    if not paid or total <= to_beat:
+        return "call"
+    return "bet" if to_beat == 0 else "raise"
 
 
 def parse_action(message: dict) -> Action:

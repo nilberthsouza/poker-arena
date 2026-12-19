@@ -9,3 +9,6 @@ models/
 *.pt
 *.ckpt
 *.egg-info/
+
+# mãos jogadas
+data/
