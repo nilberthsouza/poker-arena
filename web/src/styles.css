@@ -85,3 +85,64 @@ button.fold { color: #ff9b9b; }
 .history summary { cursor: pointer; }
 .board.small { font-size: 8px; justify-content: start; min-height: 0; margin-top: 6px; }
 @media (max-width: 800px) { .play { grid-template-columns: minmax(0, 1fr); } }
+
+main { max-width: 1600px; }
+[hidden] { display: none !important; }
+nav { display: flex; gap: 8px; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+header h1 + span { flex: 1; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 12px; }
+.toolbar label { display: grid; gap: 4px; color: var(--muted); font-size: 0.85rem; }
+.toolbar label.check { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+.shortcuts { color: var(--muted); font-size: 0.8rem; }
+.queue { color: var(--accent); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: 12px; }
+.grid.one { grid-template-columns: minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+.pane { border: 2px solid var(--line); border-radius: 14px; padding: 8px; min-width: 0; }
+.pane.waiting-you { border-color: #8a6420; }
+.pane.focused { border-color: var(--accent); box-shadow: 0 0 0 2px #f0a83055; }
+.grid.one .pane { border-color: transparent; box-shadow: none; }
+.pane-head { display: flex; align-items: center; gap: 10px; }
+.pane-head > span { color: var(--muted); font-size: 0.85rem; }
+.pane-head button { padding: 3px 10px; font-size: 0.85rem; }
+.pane-head strong + span { flex: 1; }
+.pane-head .timer { color: var(--text); font-variant-numeric: tabular-nums; }
+.timer.banking { color: var(--accent) !important; font-weight: 700; }
+.grid:not(.one) .history { max-height: 220px; }
+.grid:not(.one) .sizing input[type="range"] { width: 130px; }
+
+.dashboard h2 { font-size: 1.05rem; margin: 24px 0 8px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.stats.totals { margin-top: 16px; }
+.stat { display: grid; gap: 2px; align-content: start; background: var(--panel); border-radius: 10px; padding: 12px; }
+.stat .label, .stat .detail, .stat .help { color: var(--muted); font-size: 0.8rem; }
+.stat .value { font-size: 1.6rem; font-weight: 600; }
+.stat .flag { font-size: 0.8rem; min-height: 1.2em; color: var(--muted); }
+.stat .flag.off { color: var(--accent); font-weight: 700; }
+.leaks { display: grid; gap: 8px; padding: 0; list-style: none; }
+.leaks li { display: grid; gap: 2px; background: var(--panel); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; }
+.leaks small, .note-ref { color: var(--muted); font-size: 0.8rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child { text-align: left; }
+thead th { color: var(--muted); font-weight: 500; }
+.curve { margin: 0; background: var(--panel); border-radius: 10px; padding: 12px; }
+.curve svg { display: block; width: 100%; height: 220px; touch-action: none; }
+.curve polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.curve line { stroke: var(--muted); vector-effect: non-scaling-stroke; }
+.curve .zero { stroke-dasharray: 4 4; opacity: 0.6; }
+.curve .cross { opacity: 0.5; }
+.scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.75rem; }
+
+/* Várias mesas: mais compactas, para caberem lado a lado. */
+.grid:not(.one) { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+.grid:not(.one) .table { aspect-ratio: 16 / 9.5; }
+.grid:not(.one) .actions { font-size: 0.82rem; gap: 6px; min-height: 84px; }
+.grid:not(.one) .actions button, .grid:not(.one) .actions input[type="number"] { padding: 4px 9px; }
+.grid:not(.one) .sizing input[type="number"] { width: 84px; }
+.grid:not(.one) .sizing input[type="range"] { width: 90px; }
+
+/* A fonte da mesa acompanha a largura dela (cqw precisa de um contêiner acima). */
+.felt-box { container-type: inline-size; min-width: 0; }
+.table { container-type: normal; font-size: clamp(7px, 1.8cqw, 15px); margin-top: 1.6em; }
