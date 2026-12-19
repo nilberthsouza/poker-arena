@@ -3,11 +3,21 @@
 import json
 import os
 import sqlite3
+import sys
 from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
-DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "poker.db"
+
+def _default_path() -> Path:
+    if getattr(sys, "frozen", False):
+        # No executável, a pasta do programa é trocada a cada versão: os dados ficam fora dela.
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home())
+        return base / "PokerArena" / "poker.db"
+    return Path(__file__).resolve().parent.parent / "data" / "poker.db"
+
+
+DEFAULT_PATH = _default_path()
 
 
 class HandStore:

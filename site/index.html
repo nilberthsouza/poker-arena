@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poker Arena: baixe e treine poker contra bots</title>
+    <meta name="description" content="Texas Hold'em contra bots no seu computador, com várias mesas e estatísticas para achar seus pontos fracos." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23050805'/><text x='16' y='23' font-size='22' text-anchor='middle' fill='%2322e07a'>♠</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="./">♠ Poker Arena</a>
+      <nav>
+        <a href="#instalar">Instalar</a>
+        <a href="https://github.com/nilberthsouza/poker-arena/wiki">Wiki</a>
+        <a href="https://github.com/nilberthsouza/poker-arena">Código</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <h1>Treine Texas Hold'em contra bots no seu computador</h1>
+        <p>Até 6 mesas ao mesmo tempo e um painel que mostra onde você está perdendo fichas. Grátis para uso pessoal.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/nilberthsouza/poker-arena/releases/latest/download/PokerArena-windows.zip">Baixar para Windows</a>
+          <a class="button ghost" href="https://github.com/nilberthsouza/poker-arena/releases">Ver versões</a>
+        </div>
+        <img src="img/multimesas.jpg" alt="Duas mesas de poker abertas lado a lado" width="1211" height="908" />
+      </section>
+
+      <section class="wrap split">
+        <div>
+          <h2>Estatísticas que apontam as fraquezas</h2>
+          <p>VPIP, PFR, 3-bet, c-bet, donk bet, flops vistos e resultado por posição, separados por sessão, modalidade e dificuldade.</p>
+          <p>Os alertas aparecem só quando há mãos suficientes para comparar com as faixas de referência.</p>
+        </div>
+        <img src="img/estatisticas-alertas.jpg" alt="Painel com os pontos de atenção do jogador" loading="lazy" width="1279" height="809" />
+      </section>
+
+      <section class="wrap split flip">
+        <div>
+          <h2>Posição por posição</h2>
+          <p>Veja em que lugar da mesa você ganha e em qual perde, em big blinds a cada 100 mãos.</p>
+        </div>
+        <img src="img/estatisticas-posicao.jpg" alt="Tabela de estatísticas por posição" loading="lazy" width="1023" height="647" />
+      </section>
+
+      <section class="wrap" id="instalar">
+        <h2>Como instalar no Windows</h2>
+        <ol class="steps">
+          <li><b>Baixe o arquivo</b><span>PokerArena-windows.zip, para Windows 10 ou 11 de 64 bits. Não precisa instalar Python nem Node.</span></li>
+          <li><b>Extraia a pasta</b><span>Clique com o botão direito no zip e escolha "Extrair tudo".</span></li>
+          <li><b>Abra PokerArena.exe</b><span>O jogo abre no navegador. Feche a janela preta para encerrar.</span></li>
+        </ol>
+        <p class="notice">O programa não é assinado digitalmente, por isso o Windows pode mostrar um aviso de proteção. Se você confia no download, clique em "Mais informações" e depois em "Executar assim mesmo".</p>
+        <p>No Linux ou no macOS, <a href="https://github.com/nilberthsouza/poker-arena#como-jogar">rode a partir do código</a>.</p>
+      </section>
+
+      <section class="wrap" id="licenca">
+        <h2>Licença de uso não comercial</h2>
+        <p>Pode usar, estudar e modificar para uso pessoal. Não pode usar para ganhar dinheiro. Texto completo: <a href="https://github.com/nilberthsouza/poker-arena/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>.</p>
+        <p>O jogo usa somente fichas fictícias e não se conecta a salas de poker.</p>
+      </section>
+    </main>
+
+    <footer class="wrap">Poker Arena, por Nilberth Souza. Os números nas telas vêm de mãos geradas para teste.</footer>
+  </body>
+</html>
