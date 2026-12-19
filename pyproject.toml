@@ -8,13 +8,13 @@ version = "0.1.0"
 description = "Texas Hold'em contra bots, com treino de IA"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6", "pokerkit>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "pokerkit>=0.6", "httpx>=0.27"]
 
 [tool.setuptools]
-packages = ["engine"]
+packages = ["engine", "bots", "eval", "server"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
