@@ -6,7 +6,7 @@ Texas Hold'em No-Limit para jogar no navegador contra bots, e um laboratório pa
 
 Somente fichas fictícias. Não há dinheiro real nem integração com salas de poker.
 
-**[Documentação completa na wiki](https://github.com/nilberthsouza/poker-arena/wiki)**
+**[Baixar para Windows](https://nilberthsouza.github.io/poker-arena/)** · **[Documentação na wiki](https://github.com/nilberthsouza/poker-arena/wiki)**
 
 ## Situação
 
@@ -105,3 +105,7 @@ ruff check .
 ```
 
 Para a interface com recarga automática, deixe `python -m server` rodando e use `npm --prefix web run dev`.
+
+## Licença
+
+[PolyForm Noncommercial 1.0.0](LICENSE): pode usar, estudar e modificar para uso pessoal; uso comercial ou para ganhar dinheiro não é permitido.

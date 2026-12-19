@@ -12,3 +12,5 @@ models/
 
 # mãos jogadas
 data/
+*.spec
+build/
