@@ -5,6 +5,7 @@ import History from "./History";
 import Table from "./Table";
 import Timer from "./Timer";
 import type { TableConfig } from "./types";
+import { useSounds } from "./useSounds";
 import { useTable } from "./useTable";
 
 interface Props {
@@ -24,6 +25,7 @@ export default function TablePane(props: Props) {
   const [showHistory, setShowHistory] = useState(false);
   const waiting = !!state?.legal;
   const over = !!state?.over;
+  useSounds(state);
 
   useEffect(() => {
     onWaiting(config.id, waiting ? Date.now() : null);

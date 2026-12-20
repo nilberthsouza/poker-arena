@@ -106,6 +106,10 @@ ruff check .
 
 Para a interface com recarga automática, deixe `python -m server` rodando e use `npm --prefix web run dev`.
 
+## Sons
+
+Cartas, fichas, aviso de tempo, all-in e mão vencida, gerados pelo navegador. A caixa **Som** silencia.
+
 ## Licença
 
 [PolyForm Noncommercial 1.0.0](LICENSE): pode usar, estudar e modificar para uso pessoal; uso comercial ou para ganhar dinheiro não é permitido.

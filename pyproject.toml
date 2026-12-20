@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "poker-arena"
-version = "0.3.0"
+version = "0.4.0"
 description = "Texas Hold'em contra bots, com treino de IA"
 readme = "README.md"
 license = { text = "PolyForm-Noncommercial-1.0.0" }
